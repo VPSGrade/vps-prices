@@ -7,6 +7,7 @@ authors:
     website: "https://vpsgrade.com"
     email: "hello@vpsgrade.com"
 license: CC-BY-4.0
+doi: 10.5281/zenodo.24985983
 url: "https://vpsgrade.com/guides/vps-price-data/"
 repository-code: "https://github.com/VPSGrade/vps-prices"
 keywords:

@@ -1,6 +1,6 @@
 # VPSGrade VPS Prices: MCP server, API and open data
 
-[![mcptry](https://mcptry.com/badge/com.vpsgrade/vps-prices)](https://mcptry.com/servers/com.vpsgrade/vps-prices)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24985983.svg)](https://doi.org/10.5281/zenodo.24985983) [![mcptry](https://mcptry.com/badge/com.vpsgrade/vps-prices)](https://mcptry.com/servers/com.vpsgrade/vps-prices)
 
 The independent price index for VPS and cloud servers. Compare VPS plans by their **true 1 to 3 year cost**, including the promo term and the renewal price, with **dated price history back to 2023**. Free, read-only, no API key.
 
