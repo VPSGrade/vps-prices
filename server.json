@@ -4,7 +4,7 @@
   "title": "VPSGrade VPS prices",
   "description": "Compare VPS plans by true 1 to 3 year cost, renewal prices and dated price history. Free, no key.",
   "websiteUrl": "https://vpsgrade.com/ai/",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "remotes": [
     {
       "type": "streamable-http",
@@ -12,7 +12,7 @@
     }
   ],
   "repository": {
-    "url": "https://github.com/DigitalPritam1/vpsgrade-vps-prices",
+    "url": "https://github.com/VPSGrade/vps-prices",
     "source": "github"
   }
 }

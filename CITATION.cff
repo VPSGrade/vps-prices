@@ -8,7 +8,7 @@ authors:
     email: "hello@vpsgrade.com"
 license: CC-BY-4.0
 url: "https://vpsgrade.com/guides/vps-price-data/"
-repository-code: "https://github.com/DigitalPritam1/vpsgrade-vps-prices"
+repository-code: "https://github.com/VPSGrade/vps-prices"
 keywords:
   - vps
   - hosting

@@ -3,7 +3,7 @@
 import csv, json, os, sys, urllib.request
 
 BASE = "https://vpsgrade.com"
-UA = {"User-Agent": "vpsgrade-vps-prices dataset updater (+https://github.com/DigitalPritam1/vpsgrade-vps-prices)"}
+UA = {"User-Agent": "vps-prices dataset updater (+https://github.com/VPSGrade/vps-prices)"}
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
 
 
