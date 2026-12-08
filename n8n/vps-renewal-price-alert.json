@@ -3,7 +3,7 @@
  "nodes": [
   {
    "parameters": {
-    "content": "## VPS renewal price alert\n**Who it is for:** anyone running or buying VPS servers who wants to know when a plan price or its renewal price changes.\n\n**What it does:** every morning it reads the free VPSGrade price index API (no API key), keeps only the plans you watch and changes above your threshold, skips changes it already emailed you about, and sends one summary email.\n\n**Setup (3 min):**\n1. Open **Settings (edit me)**: `watchSlugs` = comma list of plan slugs (empty = all; slugs at https://vpsgrade.com/wp-json/vg/v1/plans), `minChangePercent`, `lookbackDays`, `emailTo`.\n2. In **Send price alert email** pick your SMTP credential and set the From address.\n3. Activate.\n\n**Limits:** published list prices, not benchmarks; about 10 tracked plans today; changes appear after VPSGrade records them (daily). Data: VPSGrade, CC BY 4.0.",
+    "content": "## VPS renewal price alert\n**Who it is for:** anyone running or buying VPS servers who wants to know when a plan price or its renewal price changes.\n\n**What it does:** every morning it reads the free VPSGrade price index API (no API key), keeps only the plans you watch and changes above your threshold, skips changes it already emailed you about, and sends one summary email.\n\n**Setup (3 min):**\n1. Open **Settings (edit me)**: `watchSlugs` = comma list of plan slugs (empty = all; slugs at https://vpsgrade.com/wp-json/vg/v1/plans), `minChangePercent`, `lookbackDays`, `emailTo` (your inbox) and `emailFrom` (a sender your SMTP account may use).\n2. In **Send price alert email** pick your SMTP credential.\n3. Activate.\n\n**Limits:** published list prices, not benchmarks; about 10 tracked plans today; changes appear after VPSGrade records them (daily). Data: VPSGrade, CC BY 4.0.",
     "color": 4,
     "width": 520,
     "height": 460
@@ -62,7 +62,13 @@
       {
        "id": "s4",
        "name": "emailTo",
-       "value": "you@example.com",
+       "value": "",
+       "type": "string"
+      },
+      {
+       "id": "s5",
+       "name": "emailFrom",
+       "value": "",
        "type": "string"
       }
      ]
@@ -124,7 +130,7 @@
   },
   {
    "parameters": {
-    "fromEmail": "alerts@example.com",
+    "fromEmail": "={{ $('Settings (edit me)').first().json.emailFrom }}",
     "toEmail": "={{ $json.to }}",
     "subject": "={{ $json.subject }}",
     "emailFormat": "text",
