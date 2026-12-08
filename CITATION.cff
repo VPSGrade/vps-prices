@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this data, please cite it as below."
+title: "VPSGrade VPS price data and price history"
+type: dataset
+authors:
+  - name: "VPSGrade"
+    website: "https://vpsgrade.com"
+    email: "hello@vpsgrade.com"
+license: CC-BY-4.0
+url: "https://vpsgrade.com/guides/vps-price-data/"
+repository-code: "https://github.com/DigitalPritam1/vpsgrade-vps-prices"
+keywords:
+  - vps
+  - hosting
+  - cloud pricing
+  - price history
+  - mcp

@@ -1,0 +1,97 @@
+# VPSGrade VPS prices: MCP server, API and open data
+
+Compare VPS plans by their **true 1 to 3 year cost**, including the promo term and the renewal price, with **dated price history back to 2023**. Free, read-only, no API key.
+
+- **MCP server:** `https://vpsgrade.com/mcp` (Streamable HTTP, no auth)
+- **Official MCP Registry:** `com.vpsgrade/vps-prices`
+- **Docs and install steps:** https://vpsgrade.com/ai/
+- **REST API (OpenAPI 3.1):** https://vpsgrade.com/openapi.json
+- **Open data (this repo, updated daily):** [`data/`](data/)
+- **Licence:** data CC BY 4.0, code MIT
+
+Plans tracked today: Hetzner CX23, Hostinger KVM 1 and KVM 2, Vultr Regular 1 GB, DigitalOcean Basic 1 GB, OVHcloud VPS-1, Contabo Cloud VPS 4, Kamatera 1 vCPU 1 GB, RackNerd 1 GB KVM, InterServer 1 Slice.
+
+> These are **published prices** read from official provider pages, provider APIs and web archives. They are not benchmarks or tests.
+
+## Use it from an AI assistant (MCP)
+
+**Claude Code**
+
+```bash
+claude mcp add --transport http vpsgrade https://vpsgrade.com/mcp
+```
+
+**Claude Desktop / claude.ai:** Settings, Connectors, Add custom connector, URL `https://vpsgrade.com/mcp`.
+
+**Cursor, VS Code, Windsurf and other clients** (`mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "vpsgrade": { "url": "https://vpsgrade.com/mcp" }
+  }
+}
+```
+
+**ChatGPT:** developer mode, add a connector with the URL `https://vpsgrade.com/mcp`.
+
+### Tools
+
+| Tool | What it does |
+|---|---|
+| `search_plans` | Find plans by budget, RAM, vCPU, region and use case |
+| `get_plan` | One plan: first price, term, renewal, specs, terms and sources |
+| `compare_plans` | Up to 6 plans side by side, true cost over 1 to 3 years, USD, EUR or INR |
+| `cheapest_for` | Lowest total cost for a given RAM, vCPU and number of years |
+| `price_history` | Dated price points, each with its source link (2023 to now) |
+| `recent_price_changes` | Real price changes in the last N days |
+| `explain_renewal` | What you pay first, the month the price jumps, and the total |
+
+### Try asking
+
+- "What will Hostinger KVM 1 cost me over 3 years, and when does the price jump?"
+- "Cheapest VPS with 4 GB RAM and 2 vCPU over 3 years, in EUR."
+- "Compare Hetzner CX23, Vultr Regular 1 GB and DigitalOcean Basic 1 GB."
+
+## REST API
+
+Base: `https://vpsgrade.com/wp-json/vg/v1/`
+
+| Endpoint | Returns |
+|---|---|
+| `GET /plans` | All plans. Filters: `max_price`, `min_ram`, `min_vcpu`, `region`, `currency`, `sort`, `limit` |
+| `GET /plans/{slug}` | One plan in full |
+| `GET /price-history/{slug}` | Every dated price point with its source |
+| `GET /changes?days=90` | Recent real price changes |
+| `GET /providers` | Providers with plan counts and review links |
+| `GET /compare?p=a,b&y=3&cur=USD` | True cost comparison |
+
+```bash
+curl "https://vpsgrade.com/wp-json/vg/v1/plans?min_ram=4&sort=y3&currency=EUR"
+```
+
+CORS is open, responses are cached for 5 minutes, and the rate limit is 60 requests a minute per IP.
+
+## Data in this repo
+
+| File | Contents |
+|---|---|
+| [`data/vps-prices.csv`](data/vps-prices.csv) | One row per plan: first price, term, renewal, 3-year cost, specs, terms, score, checked date, review link |
+| [`data/price-history.csv`](data/price-history.csv) | Every dated price point with `source_type` (check, api, archive), source link and notes |
+| [`data/plans.json`](data/plans.json) | The full `/plans` API response |
+
+A GitHub Action refreshes these files every day from the public API ([`scripts/update.py`](scripts/update.py)).
+
+**Where the history comes from:** our own checks of official pricing pages, provider public APIs (Vultr, OVHcloud, Hetzner), and archived list prices from the Internet Archive and Common Crawl. Gaps stay gaps; nothing is estimated. Archived prices can be for a different contract length or an earlier plan of the same tier, and the `note` column says so.
+
+## Citing
+
+Please cite the VPSGrade page, not this repo's raw files, and always give the checked date:
+
+> Source: VPSGrade (vpsgrade.com), checked 2026-12-08. CC BY 4.0.
+
+See [`CITATION.cff`](CITATION.cff).
+
+## Contact
+
+Report a wrong price: https://vpsgrade.com/contact/ or hello@vpsgrade.com

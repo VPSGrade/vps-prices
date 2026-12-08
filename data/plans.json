@@ -1,0 +1,533 @@
+{
+ "count": 10,
+ "filters": {
+  "limit": 200,
+  "sort": "score"
+ },
+ "meta": {
+  "attribution": "Source: VPSGrade (vpsgrade.com), checked 2026-12-04",
+  "checked": "2026-12-04",
+  "docs": "https://vpsgrade.com/openapi.json",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "VPSGrade (vpsgrade.com)"
+ },
+ "plans": [
+  {
+   "available": false,
+   "checked": "2026-12-04",
+   "compare_url": "https://vpsgrade.com/compare/?p=hetzner-cx23",
+   "grade": "A+",
+   "name": "Hetzner CX23",
+   "plan": "CX23",
+   "price": {
+    "currency": "EUR",
+    "first_monthly": 5.99,
+    "renew_monthly": 5.99,
+    "term_months": 36,
+    "y3_cost": 215.64
+   },
+   "provider": "Hetzner",
+   "review_url": "https://vpsgrade.com/reviews/hetzner-vps-review/",
+   "reviewed": true,
+   "score": 91,
+   "slug": "hetzner-cx23",
+   "sources": [
+    {
+     "date": "2026-12-04",
+     "label": "Cost-Optimized plans",
+     "url": "https://www.hetzner.com/cloud/cost-optimized/"
+    },
+    {
+     "date": "2026-12-04",
+     "label": "Cloud overview",
+     "url": "https://www.hetzner.com/cloud/"
+    },
+    {
+     "date": "2026-12-04",
+     "label": "Billing FAQ",
+     "url": "https://www.hetzner.com/cloud/cost-optimized/"
+    },
+    {
+     "date": "2026-12-04",
+     "label": "Payment overview (refund)",
+     "url": "https://docs.hetzner.com/general/billing-and-account-management/billing-at-hetzner/payment-overview/"
+    }
+   ],
+   "specs": {
+    "locations": 6,
+    "ram_gb": 4,
+    "region_label": "Germany, Finland",
+    "storage_gb": 40,
+    "storage_type": "NVMe",
+    "traffic_tb": 20,
+    "vcpu": 2
+   },
+   "url": "https://vpsgrade.com/reviews/hetzner-vps-review/"
+  },
+  {
+   "available": true,
+   "checked": "2026-12-04",
+   "compare_url": "https://vpsgrade.com/compare/?p=hostinger-kvm-1",
+   "grade": "A",
+   "name": "Hostinger KVM 1",
+   "plan": "KVM 1",
+   "price": {
+    "currency": "USD",
+    "first_monthly": 6.49,
+    "renew_monthly": 11.99,
+    "term_months": 24,
+    "y3_cost": 299.64
+   },
+   "provider": "Hostinger",
+   "review_url": "https://vpsgrade.com/reviews/hostinger-vps-review/",
+   "reviewed": true,
+   "score": 87,
+   "slug": "hostinger-kvm-1",
+   "sources": [
+    {
+     "date": "2026-12-04",
+     "label": "Pricing page",
+     "url": "https://www.hostinger.com/vps-hosting"
+    },
+    {
+     "date": "2026-12-04",
+     "label": "Cart period selector",
+     "url": "https://cart.hostinger.com/"
+    },
+    {
+     "date": "2026-12-04",
+     "label": "VPS FAQ (locations)",
+     "url": "https://www.hostinger.com/vps-hosting"
+    },
+    {
+     "date": "2026-12-04",
+     "label": "Refund policy",
+     "url": "https://www.hostinger.com/legal/refund-policy"
+    }
+   ],
+   "specs": {
+    "locations": 10,
+    "ram_gb": 4,
+    "region_label": "India, EU, US",
+    "storage_gb": 50,
+    "storage_type": "NVMe",
+    "traffic_tb": 4,
+    "vcpu": 1
+   },
+   "url": "https://vpsgrade.com/reviews/hostinger-vps-review/"
+  },
+  {
+   "available": true,
+   "checked": "2026-12-04",
+   "compare_url": "https://vpsgrade.com/compare/?p=hostinger-kvm-2",
+   "grade": "A",
+   "name": "Hostinger KVM 2",
+   "plan": "KVM 2",
+   "price": {
+    "currency": "USD",
+    "first_monthly": 8.79,
+    "renew_monthly": 14.99,
+    "term_months": 24,
+    "y3_cost": 390.84
+   },
+   "provider": "Hostinger",
+   "review_url": "https://vpsgrade.com/reviews/hostinger-vps-review/",
+   "reviewed": true,
+   "score": 87,
+   "slug": "hostinger-kvm-2",
+   "sources": [
+    {
+     "date": "2026-12-04",
+     "label": "Pricing page",
+     "url": "https://www.hostinger.com/vps-hosting"
+    },
+    {
+     "date": "2026-12-04",
+     "label": "Cart period selector",
+     "url": "https://cart.hostinger.com"
+    },
+    {
+     "date": "2026-12-04",
+     "label": "VPS FAQ (locations)",
+     "url": "https://www.hostinger.com/vps-hosting"
+    },
+    {
+     "date": "2026-12-04",
+     "label": "Refund policy",
+     "url": "https://www.hostinger.com/legal/refund-policy"
+    }
+   ],
+   "specs": {
+    "locations": 10,
+    "ram_gb": 8,
+    "region_label": "India, EU, US",
+    "storage_gb": 100,
+    "storage_type": "NVMe",
+    "traffic_tb": 8,
+    "vcpu": 2
+   },
+   "url": "https://vpsgrade.com/reviews/hostinger-vps-review/"
+  },
+  {
+   "available": true,
+   "checked": "2026-12-04",
+   "compare_url": "https://vpsgrade.com/compare/?p=vultr-regular-1-gb",
+   "grade": "B+",
+   "name": "Vultr Regular 1 GB",
+   "plan": "Regular 1 GB",
+   "price": {
+    "currency": "USD",
+    "first_monthly": 5,
+    "renew_monthly": 5,
+    "term_months": 36,
+    "y3_cost": 180
+   },
+   "provider": "Vultr",
+   "review_url": "https://vpsgrade.com/reviews/vultr-vps-review/",
+   "reviewed": true,
+   "score": 78,
+   "slug": "vultr-regular-1-gb",
+   "sources": [
+    {
+     "date": "2026-12-04",
+     "label": "Pricing page",
+     "url": "https://www.vultr.com/pricing/"
+    },
+    {
+     "date": "2026-12-04",
+     "label": "Data centre regions",
+     "url": "https://www.vultr.com/features/datacenter-regions/"
+    },
+    {
+     "date": "2026-12-04",
+     "label": "Refund policy (docs)",
+     "url": "https://docs.vultr.com/support/platform/billing/what-is-vultrs-refund-policy"
+    }
+   ],
+   "specs": {
+    "locations": 34,
+    "ram_gb": 1,
+    "region_label": "Global",
+    "storage_gb": 25,
+    "storage_type": "SSD",
+    "traffic_tb": 1,
+    "vcpu": 1
+   },
+   "url": "https://vpsgrade.com/reviews/vultr-vps-review/"
+  },
+  {
+   "available": true,
+   "checked": "2026-12-04",
+   "compare_url": "https://vpsgrade.com/compare/?p=digitalocean-basic-1-gb",
+   "grade": "B",
+   "name": "DigitalOcean Basic 1 GB",
+   "plan": "Basic 1 GB",
+   "price": {
+    "currency": "USD",
+    "first_monthly": 6,
+    "renew_monthly": 6,
+    "term_months": 36,
+    "y3_cost": 216
+   },
+   "provider": "DigitalOcean",
+   "review_url": "https://vpsgrade.com/reviews/digitalocean-vps-review/",
+   "reviewed": true,
+   "score": 76,
+   "slug": "digitalocean-basic-1-gb",
+   "sources": [
+    {
+     "date": "2026-12-04",
+     "label": "Droplet pricing",
+     "url": "https://www.digitalocean.com/pricing/droplets"
+    },
+    {
+     "date": "2026-12-04",
+     "label": "Billing FAQ",
+     "url": "https://www.digitalocean.com/pricing/droplets"
+    },
+    {
+     "date": "2026-12-04",
+     "label": "Refund FAQ",
+     "url": "https://www.digitalocean.com/pricing/droplets"
+    },
+    {
+     "date": "2026-12-04",
+     "label": "Datacenter FAQ",
+     "url": "https://www.digitalocean.com/pricing/droplets"
+    }
+   ],
+   "specs": {
+    "locations": 13,
+    "ram_gb": 1,
+    "region_label": "Global",
+    "storage_gb": 25,
+    "storage_type": "SSD",
+    "traffic_tb": 1,
+    "vcpu": 1
+   },
+   "url": "https://vpsgrade.com/reviews/digitalocean-vps-review/"
+  },
+  {
+   "available": true,
+   "checked": "2026-12-04",
+   "compare_url": "https://vpsgrade.com/compare/?p=ovhcloud-vps-1",
+   "grade": "C+",
+   "name": "OVHcloud VPS-1",
+   "plan": "VPS-1",
+   "price": {
+    "currency": "USD",
+    "first_monthly": 4.54,
+    "renew_monthly": 4.54,
+    "term_months": 12,
+    "y3_cost": 163.44
+   },
+   "provider": "OVHcloud",
+   "review_url": "https://vpsgrade.com/reviews/ovhcloud-vps-review/",
+   "reviewed": true,
+   "score": 69,
+   "slug": "ovhcloud-vps-1",
+   "sources": [
+    {
+     "date": "2026-12-04",
+     "label": "US VPS pricing page",
+     "url": "https://us.ovhcloud.com/vps/"
+    },
+    {
+     "date": "2026-12-04",
+     "label": "OVHcloud US public order catalog (official API)",
+     "url": "https://api.us.ovhcloud.com/1.0/order/catalog/public/vps?ovhSubsidiary=US"
+    },
+    {
+     "date": "2026-12-04",
+     "label": "Terms of Service",
+     "url": "https://us.ovhcloud.com/legal/terms-of-service/"
+    },
+    {
+     "date": "2026-12-04",
+     "label": "Billing overview docs",
+     "url": "https://docs.us.ovhcloud.com/en/account/billing/overview"
+    }
+   ],
+   "specs": {
+    "locations": 8,
+    "ram_gb": 4,
+    "region_label": "EU, US",
+    "storage_gb": 40,
+    "storage_type": "NVMe",
+    "traffic_tb": null,
+    "vcpu": 2
+   },
+   "url": "https://vpsgrade.com/reviews/ovhcloud-vps-review/"
+  },
+  {
+   "available": true,
+   "checked": "2026-12-04",
+   "compare_url": "https://vpsgrade.com/compare/?p=contabo-cloud-vps-4",
+   "grade": "C+",
+   "name": "Contabo Cloud VPS 4",
+   "plan": "Cloud VPS 4",
+   "price": {
+    "currency": "USD",
+    "first_monthly": 5.28,
+    "renew_monthly": 6.6,
+    "term_months": 24,
+    "y3_cost": 205.92
+   },
+   "provider": "Contabo",
+   "review_url": "https://vpsgrade.com/reviews/contabo-vps-review/",
+   "reviewed": true,
+   "score": 69,
+   "slug": "contabo-cloud-vps-4",
+   "sources": [
+    {
+     "date": "2026-12-04",
+     "label": "Core VPS pricing page",
+     "url": "https://contabo.com/en/vps/"
+    },
+    {
+     "date": "2026-12-04",
+     "label": "Cloud VPS 4 configurator",
+     "url": "https://contabo.com/en/vps/cloud-vps-core-4/"
+    },
+    {
+     "date": "2026-12-04",
+     "label": "Product schema on pricing page",
+     "url": "https://contabo.com/en/vps/"
+    },
+    {
+     "date": "2026-12-04",
+     "label": "Revocation KB",
+     "url": "https://contabo.com/blog/kb/103000280031-can-i-cancel-or-revoke-my-new-contabo-product/"
+    }
+   ],
+   "specs": {
+    "locations": 9,
+    "ram_gb": 8,
+    "region_label": "EU, India, US",
+    "storage_gb": 100,
+    "storage_type": "SSD",
+    "traffic_tb": null,
+    "vcpu": 4
+   },
+   "url": "https://vpsgrade.com/reviews/contabo-vps-review/"
+  },
+  {
+   "available": true,
+   "checked": "2026-12-04",
+   "compare_url": "https://vpsgrade.com/compare/?p=interserver-1-slice",
+   "grade": "C+",
+   "name": "InterServer 1 Slice",
+   "plan": "1 Slice",
+   "price": {
+    "currency": "USD",
+    "first_monthly": 3,
+    "renew_monthly": 3,
+    "term_months": 1,
+    "y3_cost": 108
+   },
+   "provider": "InterServer",
+   "review_url": "https://vpsgrade.com/reviews/interserver-vps-review/",
+   "reviewed": true,
+   "score": 67,
+   "slug": "interserver-1-slice",
+   "sources": [
+    {
+     "date": "2026-12-04",
+     "label": "Cloud VPS pricing page",
+     "url": "https://www.interserver.net/vps/"
+    },
+    {
+     "date": "2026-12-04",
+     "label": "VPS locations page",
+     "url": "https://www.interserver.net/vps/locations.html"
+    },
+    {
+     "date": "2026-12-04",
+     "label": "Price Lock Guarantee (official blog)",
+     "url": "https://www.interserver.net/blog/interserver-price-lock-guarantee/"
+    },
+    {
+     "date": "2026-12-04",
+     "label": "Terms of Service (refunds and cancellation)",
+     "url": "https://www.interserver.net/terms-of-service.html"
+    }
+   ],
+   "specs": {
+    "locations": null,
+    "ram_gb": 2,
+    "region_label": "US",
+    "storage_gb": 40,
+    "storage_type": "SSD",
+    "traffic_tb": 2,
+    "vcpu": 1
+   },
+   "url": "https://vpsgrade.com/reviews/interserver-vps-review/"
+  },
+  {
+   "available": true,
+   "checked": "2026-12-04",
+   "compare_url": "https://vpsgrade.com/compare/?p=kamatera-1-vcpu-1-gb",
+   "grade": "C",
+   "name": "Kamatera 1 vCPU 1 GB",
+   "plan": "1 vCPU 1 GB",
+   "price": {
+    "currency": "USD",
+    "first_monthly": 4,
+    "renew_monthly": 4,
+    "term_months": 1,
+    "y3_cost": 144
+   },
+   "provider": "Kamatera",
+   "review_url": "https://vpsgrade.com/reviews/kamatera-vps-review/",
+   "reviewed": true,
+   "score": 61,
+   "slug": "kamatera-1-vcpu-1-gb",
+   "sources": [
+    {
+     "date": "2026-12-04",
+     "label": "Pricing calculator",
+     "url": "https://www.kamatera.com/pricing/"
+    },
+    {
+     "date": "2026-12-04",
+     "label": "Pricing page FAQ",
+     "url": "https://www.kamatera.com/pricing/"
+    },
+    {
+     "date": "2026-12-04",
+     "label": "Terms of service",
+     "url": "https://www.kamatera.com/terms-of-service/"
+    },
+    {
+     "date": "2026-12-04",
+     "label": "Free trial",
+     "url": "https://www.kamatera.com/free-trial/"
+    }
+   ],
+   "specs": {
+    "locations": 21,
+    "ram_gb": 1,
+    "region_label": "US, EU, Asia, more",
+    "storage_gb": 20,
+    "storage_type": "NVMe",
+    "traffic_tb": 5,
+    "vcpu": 1
+   },
+   "url": "https://vpsgrade.com/reviews/kamatera-vps-review/"
+  },
+  {
+   "available": true,
+   "checked": "2026-12-04",
+   "compare_url": "https://vpsgrade.com/compare/?p=racknerd-1-gb-kvm-promo",
+   "grade": "C",
+   "name": "RackNerd 1 GB KVM (promo)",
+   "plan": "1 GB KVM (promo)",
+   "price": {
+    "currency": "USD",
+    "first_monthly": 1.83,
+    "renew_monthly": 1.83,
+    "term_months": 12,
+    "y3_cost": 65.97
+   },
+   "provider": "RackNerd",
+   "review_url": "https://vpsgrade.com/reviews/racknerd-vps-review/",
+   "reviewed": true,
+   "score": 60,
+   "slug": "racknerd-1-gb-kvm-promo",
+   "sources": [
+    {
+     "date": "2026-12-04",
+     "label": "VPS Specials page",
+     "url": "https://www.racknerd.com/specials/"
+    },
+    {
+     "date": "2026-12-04",
+     "label": "Order configurator (no login, nothing submitted)",
+     "url": "https://my.racknerd.com/cart.php?a=add&pid=952"
+    },
+    {
+     "date": "2026-12-04",
+     "label": "Standard KVM VPS page",
+     "url": "https://www.racknerd.com/kvm-vps"
+    },
+    {
+     "date": "2026-12-04",
+     "label": "Terms of Service",
+     "url": "https://www.racknerd.com/terms-of-service"
+    }
+   ],
+   "specs": {
+    "locations": 7,
+    "ram_gb": 1,
+    "region_label": "US",
+    "storage_gb": 20,
+    "storage_type": "SSD",
+    "traffic_tb": 3,
+    "vcpu": 1
+   },
+   "url": "https://vpsgrade.com/reviews/racknerd-vps-review/"
+  }
+ ],
+ "total": 10
+}
