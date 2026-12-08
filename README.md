@@ -107,6 +107,10 @@ A GitHub Action refreshes these files every day from the public API ([`scripts/u
 
 **Where the history comes from:** our own checks of official pricing pages, provider public APIs (Vultr, OVHcloud, Hetzner), and archived list prices from the Internet Archive and Common Crawl. Gaps stay gaps; nothing is estimated. Archived prices can be for a different contract length or an earlier plan of the same tier, and the `note` column says so.
 
+## n8n template
+
+Get an alert when a VPS price or renewal changes: import [`n8n/vps-renewal-price-alert.json`](n8n/vps-renewal-price-alert.json) into n8n (Workflows, Import from file), optionally list the plan slugs to watch, and connect the last node to Email, Slack or Telegram. No API key needed.
+
 ## Citing
 
 Please cite the VPSGrade page, not this repo's raw files, and always give the checked date:
