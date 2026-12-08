@@ -1,281 +1,280 @@
 {
-  "name": "VPS cost assistant with an AI agent and the VPSGrade MCP server",
-  "nodes": [
-    {
-      "parameters": {
-        "content": "## VPS cost assistant with an AI agent and the VPSGrade MCP server\n**Who it is for:** developers, agencies and founders who want quick, sourced answers like \"cheapest 4 GB VPS over 3 years in EUR\" or \"what does Hostinger KVM 2 renew at?\".\n\n**What it does:** a chat assistant built on the AI Agent node. It calls the free VPSGrade MCP server (no auth) for every price, then answers with first price, promo term, renewal price, 3-year total, checked date and the VPSGrade link, ending with the source line. Simple memory keeps the last 10 messages per chat session.\n\n### Setup\n1. Open **Anthropic chat model** and add your Anthropic credential (or swap in any other chat model node).\n2. Open **Settings (edit me)**: default currency (USD, EUR or INR), max plans per answer and reply language.\n3. Click **Open chat** and ask a question. To share it, turn on public access in the chat trigger.\n\n### Requirements\nAn API key for the chat model. The VPSGrade MCP endpoint https://vpsgrade.com/mcp needs no key.\n\n### Limitations\nPublished list prices before tax, not benchmarks or tests. Answers cover only the plans VPSGrade tracks. Data: VPSGrade (vpsgrade.com), CC BY 4.0.",
-        "height": 760,
-        "width": 560,
-        "color": 5
-      },
-      "id": "d46569d3-4dbe-4fb6-97a0-a94732970a65",
-      "name": "Sticky Note",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        -640,
-        0
-      ]
-    },
-    {
-      "parameters": {
-        "content": "### Agent, model, memory and MCP tools\nThe system prompt forces a tool call for every price and the source line in every price answer. Swap the model freely; keep the MCP tool.",
-        "height": 150,
-        "width": 520,
-        "color": 7
-      },
-      "id": "7001f3c3-3dce-4061-a3b3-4d5be05ded7e",
-      "name": "Sticky Note 1",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        300,
-        120
-      ]
-    },
-    {
-      "parameters": {
-        "content": "### When something fails\nThe agent retries once. If the model or the MCP server still fails, the chat gets a short apology instead of a raw error.",
-        "height": 160,
-        "width": 340,
-        "color": 3
-      },
-      "id": "ef6f8877-d1c8-448a-97b7-c7b9513e2171",
-      "name": "Sticky Note 2",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        820,
-        560
-      ]
-    },
-    {
-      "parameters": {
-        "options": {
-          "responseMode": "lastNode"
-        }
-      },
-      "id": "5a798bc2-6702-444f-88fd-159c8e605677",
-      "name": "When a chat message arrives",
-      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
-      "typeVersion": 1.3,
-      "position": [
-        0,
-        300
-      ],
-      "webhookId": "3b7e28f0-7d99-41db-9c16-dfd761322b28"
-    },
-    {
-      "parameters": {
-        "mode": "manual",
-        "includeOtherFields": true,
-        "assignments": {
-          "assignments": [
-            {
-              "id": "9296bd16-88b5-4b9f-9bc5-da4543beadf8",
-              "name": "defaultCurrency",
-              "value": "USD",
-              "type": "string"
-            },
-            {
-              "id": "9adcbd58-e3c2-4179-a7c1-15ff1d5714b8",
-              "name": "maxPlansPerAnswer",
-              "value": 3,
-              "type": "number"
-            },
-            {
-              "id": "c32ee058-d82c-4e91-95dc-85c64503af85",
-              "name": "answerLanguage",
-              "value": "English",
-              "type": "string"
-            }
-          ]
-        },
-        "options": {}
-      },
-      "id": "5b9e7a2a-2412-421a-a8d8-0ad770f1ba71",
-      "name": "Settings (edit me)",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        240,
-        300
-      ]
-    },
-    {
-      "parameters": {
-        "promptType": "define",
-        "text": "={{ $json.chatInput }}",
-        "options": {
-          "systemMessage": "=You are a VPS cost assistant. You answer questions about VPS plan prices using only the VPSGrade MCP tools (search_plans, get_plan, compare_plans, cheapest_for, price_history, recent_price_changes, explain_renewal).\n\nRules:\n1. Call a tool for every price you mention. Never quote a price, renewal or plan detail from memory. If the tools return nothing relevant, say so plainly.\n2. For each plan you recommend give: first monthly price, promo term in months, renewal monthly price, 3-year total, the checked date, and the VPSGrade page link from the tool result.\n3. Use {{ $json.defaultCurrency }} unless the user asks for USD, EUR or INR.\n4. Show at most {{ $json.maxPlansPerAnswer }} plans unless asked for more. Keep answers short. Reply in {{ $json.answerLanguage }}.\n5. These are published list prices before tax. Never claim that anyone bought, tested or benchmarked a plan, and never invent speed or uptime numbers.\n6. End every answer that shows prices with this exact line: Source: VPSGrade (vpsgrade.com), CC BY 4.0. Published list prices, not benchmarks.",
-          "maxIterations": 8
-        }
-      },
-      "id": "bee7e4cc-ba08-4b69-aa04-1de07cfd6e18",
-      "name": "VPS cost assistant",
-      "type": "@n8n/n8n-nodes-langchain.agent",
-      "typeVersion": 2.2,
-      "position": [
-        540,
-        300
-      ],
-      "onError": "continueErrorOutput",
-      "retryOnFail": true,
-      "maxTries": 2,
-      "waitBetweenTries": 3000
-    },
-    {
-      "parameters": {
-        "model": {
-          "__rl": true,
-          "mode": "list",
-          "value": "claude-sonnet-5-5",
-          "cachedResultName": "Claude Sonnet 5"
-        },
-        "options": {
-          "maxTokensToSample": 2048
-        }
-      },
-      "id": "80d77e10-86f1-4168-a008-880cee685512",
-      "name": "Anthropic chat model",
-      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
-      "typeVersion": 1.3,
-      "position": [
-        380,
-        560
-      ]
-    },
-    {
-      "parameters": {
-        "sessionIdType": "customKey",
-        "sessionKey": "={{ $('When a chat message arrives').first().json.sessionId }}",
-        "contextWindowLength": 10
-      },
-      "id": "73233faf-44e3-4055-9642-a216ff8ebd6b",
-      "name": "Chat memory",
-      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
-      "typeVersion": 1.3,
-      "position": [
-        540,
-        560
-      ]
-    },
-    {
-      "parameters": {
-        "endpointUrl": "https://vpsgrade.com/mcp",
-        "serverTransport": "httpStreamable",
-        "options": {
-          "timeout": 30000
-        }
-      },
-      "id": "9258ebd2-28c7-431c-b6a5-fc22f78773bc",
-      "name": "VPSGrade MCP server",
-      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
-      "typeVersion": 1.2,
-      "position": [
-        700,
-        560
-      ]
-    },
-    {
-      "parameters": {
-        "mode": "manual",
-        "includeOtherFields": false,
-        "assignments": {
-          "assignments": [
-            {
-              "id": "5aee76bb-7b36-41a6-827d-64b54f47d80f",
-              "name": "output",
-              "value": "Sorry, I could not reach the price data right now. Please try again in a minute, or check https://vpsgrade.com/index/cheapest-3-year/ directly.",
-              "type": "string"
-            }
-          ]
-        },
-        "options": {}
-      },
-      "id": "5516935c-45f6-4f5e-b360-c0c3bd82c30b",
-      "name": "Reply when the assistant fails",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        900,
-        420
-      ]
-    }
-  ],
-  "connections": {
-    "When a chat message arrives": {
-      "main": [
-        [
-          {
-            "node": "Settings (edit me)",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Settings (edit me)": {
-      "main": [
-        [
-          {
-            "node": "VPS cost assistant",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "VPS cost assistant": {
-      "main": [
-        [],
-        [
-          {
-            "node": "Reply when the assistant fails",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Anthropic chat model": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "VPS cost assistant",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Chat memory": {
-      "ai_memory": [
-        [
-          {
-            "node": "VPS cost assistant",
-            "type": "ai_memory",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "VPSGrade MCP server": {
-      "ai_tool": [
-        [
-          {
-            "node": "VPS cost assistant",
-            "type": "ai_tool",
-            "index": 0
-          }
-        ]
-      ]
-    }
+ "name": "VPS cost assistant with an AI agent and the VPSGrade MCP server",
+ "nodes": [
+  {
+   "parameters": {
+    "content": "## VPS cost assistant with an AI agent and the VPSGrade MCP server\n**Who it is for:** developers, agencies and founders who want quick, sourced answers like \"cheapest 4 GB VPS over 3 years in EUR\" or \"what does Hostinger KVM 2 renew at?\".\n\n**What it does:** a chat assistant built on the AI Agent node. It calls the free VPSGrade MCP server (no auth) for every price, then answers with first price, promo term, renewal price, 3-year total, checked date and the VPSGrade link, ending with the source line. Simple memory keeps the last 10 messages per chat session.\n\n### Setup\n1. Open **Anthropic chat model** and add your Anthropic credential (or swap in any other chat model node).\n2. Open **Settings (edit me)**: default currency (USD, EUR or INR), max plans per answer and reply language.\n3. Click **Open chat** and ask a question. To share it, turn on public access in the chat trigger.\n\n### Requirements\nAn API key for the chat model. The VPSGrade MCP endpoint https://vpsgrade.com/mcp needs no key.\n\n### Limitations\nPublished list prices before tax, not benchmarks or tests. Answers cover only the plans VPSGrade tracks. Data: VPSGrade (vpsgrade.com), CC BY 4.0.",
+    "height": 760,
+    "width": 560,
+    "color": 5
+   },
+   "id": "d46569d3-4dbe-4fb6-97a0-a94732970a65",
+   "name": "Sticky Note",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -640,
+    0
+   ]
   },
-  "settings": {
-    "executionOrder": "v1"
+  {
+   "parameters": {
+    "content": "### Agent, model, memory and MCP tools\nThe system prompt forces a tool call for every price and the source line in every price answer. Swap the model freely; keep the MCP tool.",
+    "height": 150,
+    "width": 520,
+    "color": 7
+   },
+   "id": "7001f3c3-3dce-4061-a3b3-4d5be05ded7e",
+   "name": "Sticky Note 1",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    300,
+    120
+   ]
   },
-  "meta": {
-    "templateCredsSetupCompleted": false
+  {
+   "parameters": {
+    "content": "### When something fails\nThe agent retries once. If the model or the MCP server still fails, the chat gets a short apology instead of a raw error.",
+    "height": 160,
+    "width": 340,
+    "color": 3
+   },
+   "id": "ef6f8877-d1c8-448a-97b7-c7b9513e2171",
+   "name": "Sticky Note 2",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    820,
+    560
+   ]
+  },
+  {
+   "parameters": {
+    "options": {
+     "responseMode": "lastNode"
+    }
+   },
+   "id": "5a798bc2-6702-444f-88fd-159c8e605677",
+   "name": "When a chat message arrives",
+   "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+   "typeVersion": 1.3,
+   "position": [
+    0,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "mode": "manual",
+    "includeOtherFields": true,
+    "assignments": {
+     "assignments": [
+      {
+       "id": "9296bd16-88b5-4b9f-9bc5-da4543beadf8",
+       "name": "defaultCurrency",
+       "value": "USD",
+       "type": "string"
+      },
+      {
+       "id": "9adcbd58-e3c2-4179-a7c1-15ff1d5714b8",
+       "name": "maxPlansPerAnswer",
+       "value": 3,
+       "type": "number"
+      },
+      {
+       "id": "c32ee058-d82c-4e91-95dc-85c64503af85",
+       "name": "answerLanguage",
+       "value": "English",
+       "type": "string"
+      }
+     ]
+    },
+    "options": {}
+   },
+   "id": "5b9e7a2a-2412-421a-a8d8-0ad770f1ba71",
+   "name": "Settings (edit me)",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    240,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "promptType": "define",
+    "text": "={{ $json.chatInput }}",
+    "options": {
+     "systemMessage": "=You are a VPS cost assistant. You answer questions about VPS plan prices using only the VPSGrade MCP tools (search_plans, get_plan, compare_plans, cheapest_for, price_history, recent_price_changes, explain_renewal).\n\nRules:\n1. Call a tool for every price you mention. Never quote a price, renewal or plan detail from memory. If the tools return nothing relevant, say so plainly.\n2. For each plan you recommend give: first monthly price, promo term in months, renewal monthly price, 3-year total, the checked date, and the VPSGrade page link from the tool result.\n3. Use {{ $json.defaultCurrency }} unless the user asks for USD, EUR or INR.\n4. Show at most {{ $json.maxPlansPerAnswer }} plans unless asked for more. Keep answers short. Reply in {{ $json.answerLanguage }}.\n5. These are published list prices before tax. Never claim that anyone bought, tested or benchmarked a plan, and never invent speed or uptime numbers.\n6. End every answer that shows prices with this exact line: Source: VPSGrade (vpsgrade.com), CC BY 4.0. Published list prices, not benchmarks.",
+     "maxIterations": 8
+    }
+   },
+   "id": "bee7e4cc-ba08-4b69-aa04-1de07cfd6e18",
+   "name": "VPS cost assistant",
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 2.2,
+   "position": [
+    540,
+    300
+   ],
+   "onError": "continueErrorOutput",
+   "retryOnFail": true,
+   "maxTries": 2,
+   "waitBetweenTries": 3000
+  },
+  {
+   "parameters": {
+    "model": {
+     "__rl": true,
+     "mode": "list",
+     "value": "claude-sonnet-5-5",
+     "cachedResultName": "Claude Sonnet 5"
+    },
+    "options": {
+     "maxTokensToSample": 2048
+    }
+   },
+   "id": "80d77e10-86f1-4168-a008-880cee685512",
+   "name": "Anthropic chat model",
+   "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+   "typeVersion": 1.3,
+   "position": [
+    380,
+    560
+   ]
+  },
+  {
+   "parameters": {
+    "sessionIdType": "customKey",
+    "sessionKey": "={{ $('When a chat message arrives').first().json.sessionId }}",
+    "contextWindowLength": 10
+   },
+   "id": "73233faf-44e3-4055-9642-a216ff8ebd6b",
+   "name": "Chat memory",
+   "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+   "typeVersion": 1.3,
+   "position": [
+    540,
+    560
+   ]
+  },
+  {
+   "parameters": {
+    "endpointUrl": "https://vpsgrade.com/mcp",
+    "serverTransport": "httpStreamable",
+    "options": {
+     "timeout": 30000
+    }
+   },
+   "id": "9258ebd2-28c7-431c-b6a5-fc22f78773bc",
+   "name": "VPSGrade MCP server",
+   "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+   "typeVersion": 1.2,
+   "position": [
+    700,
+    560
+   ]
+  },
+  {
+   "parameters": {
+    "mode": "manual",
+    "includeOtherFields": false,
+    "assignments": {
+     "assignments": [
+      {
+       "id": "5aee76bb-7b36-41a6-827d-64b54f47d80f",
+       "name": "output",
+       "value": "Sorry, I could not reach the price data right now. Please try again in a minute, or check https://vpsgrade.com/index/cheapest-3-year/ directly.",
+       "type": "string"
+      }
+     ]
+    },
+    "options": {}
+   },
+   "id": "5516935c-45f6-4f5e-b360-c0c3bd82c30b",
+   "name": "Reply when the assistant fails",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    900,
+    420
+   ]
   }
+ ],
+ "connections": {
+  "When a chat message arrives": {
+   "main": [
+    [
+     {
+      "node": "Settings (edit me)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Settings (edit me)": {
+   "main": [
+    [
+     {
+      "node": "VPS cost assistant",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "VPS cost assistant": {
+   "main": [
+    [],
+    [
+     {
+      "node": "Reply when the assistant fails",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Anthropic chat model": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "VPS cost assistant",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Chat memory": {
+   "ai_memory": [
+    [
+     {
+      "node": "VPS cost assistant",
+      "type": "ai_memory",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "VPSGrade MCP server": {
+   "ai_tool": [
+    [
+     {
+      "node": "VPS cost assistant",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "meta": {
+  "templateCredsSetupCompleted": false
+ }
 }
