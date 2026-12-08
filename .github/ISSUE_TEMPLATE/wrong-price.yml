@@ -1,0 +1,26 @@
+name: Report a wrong or outdated price
+description: A price, renewal or term in the data does not match the provider's official page.
+title: "Price check: "
+labels: ["price-check"]
+body:
+  - type: input
+    id: plan
+    attributes:
+      label: Plan
+      description: Plan slug or name, for example hostinger-kvm-1
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source URL
+      description: Link to the provider page that shows the correct price
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What is wrong
+      description: Our value, the correct value, the date you saw it, and the term or currency if relevant.
+    validations:
+      required: true
