@@ -53,6 +53,10 @@ claude mcp add --transport http vpsgrade https://vpsgrade.com/mcp
 - "Cheapest VPS with 4 GB RAM and 2 vCPU over 3 years, in EUR."
 - "Compare Hetzner CX23, Vultr Regular 1 GB and DigitalOcean Basic 1 GB."
 
+## Try it on Glama
+
+The server is listed on Glama: [VPSGrade VPS prices on Glama](https://glama.ai/mcp/connectors/com.vpsgrade/vps-prices). There you can browse its tools, check its quality score, and test it online with the [MCP Inspector](https://glama.ai/mcp/inspector) before adding it to your client.
+
 ## REST API
 
 Base: `https://vpsgrade.com/wp-json/vg/v1/`
