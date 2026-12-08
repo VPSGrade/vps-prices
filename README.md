@@ -55,6 +55,23 @@ claude mcp add --transport http vpsgrade https://vpsgrade.com/mcp
 - "Cheapest VPS with 4 GB RAM and 2 vCPU over 3 years, in EUR."
 - "Compare Hetzner CX23, Vultr Regular 1 GB and DigitalOcean Basic 1 GB."
 
+## Agent Skill
+
+[`skills/choose-a-vps/`](skills/choose-a-vps/) is an [Agent Skill](https://agentskills.io) that teaches an AI agent to pick a VPS from this data: it works out RAM, vCPU, budget, region and years, queries the API or MCP server, and reports first price, term, renewal, 3-year cost, checked date and the VPSGrade page.
+
+**Claude Code:** copy the folder into `~/.claude/skills/` (all projects) or a project's `.claude/skills/`:
+
+```bash
+git clone https://github.com/VPSGrade/vps-prices.git
+cp -r vps-prices/skills/choose-a-vps ~/.claude/skills/
+```
+
+Other agents that read the Agent Skills format can load the same folder. The helper `scripts/vps_plans.py` (Python 3 stdlib) prints a plan table:
+
+```bash
+python3 skills/choose-a-vps/scripts/vps_plans.py --min-ram 4 --region eu --currency EUR --sort y3
+```
+
 ## Try it on Glama
 
 The server is listed on Glama: [VPSGrade VPS prices on Glama](https://glama.ai/mcp/connectors/com.vpsgrade/vps-prices). There you can browse its tools, check its quality score, and test it online with the [MCP Inspector](https://glama.ai/mcp/inspector) before adding it to your client.
