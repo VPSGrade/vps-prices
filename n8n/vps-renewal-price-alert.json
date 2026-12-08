@@ -1,1 +1,241 @@
-{"name":"VPS renewal price alert (VPSGrade data)","nodes":[{"parameters":{"rule":{"interval":[{"field":"days","triggerAtHour":9}]}},"name":"Every morning","type":"n8n-nodes-base.scheduleTrigger","typeVersion":1.3,"position":[0,0]},{"parameters":{"method":"GET","url":"https://vpsgrade.com/wp-json/vg/v1/changes","sendQuery":true,"queryParameters":{"parameters":[{"name":"days","value":"2"},{"name":"limit","value":"50"}]},"options":{}},"name":"Get VPS price changes (VPSGrade)","type":"n8n-nodes-base.httpRequest","typeVersion":4.3,"position":[224,0]},{"parameters":{"mode":"runOnceForAllItems","jsCode":"const watch = []; // optional: plan slugs to watch, e.g. ['hostinger-kvm-1','hetzner-cx23']; empty = all\nconst data = $input.first().json;\nconst rows = (data.changes || []).filter(c => watch.length === 0 || watch.includes(c.slug));\nif (rows.length === 0) return [];\nconst fmt = (v) => v === null || v === undefined ? 'n/a' : v;\nconst lines = rows.map(c => `${c.name}: first ${fmt(c.first_monthly.old)} -> ${fmt(c.first_monthly.new)} ${c.currency}/mo, renewal ${fmt(c.renew_monthly.old)} -> ${fmt(c.renew_monthly.new)} (${c.date}). ${c.review_url}`);\nreturn [{ json: { count: rows.length, subject: `VPS price changes: ${rows.length}`, text: lines.join('\\n') + '\\n\\nSource: VPSGrade (vpsgrade.com), CC BY 4.0. Published prices, not benchmarks.' } }];"},"name":"Build alert text","type":"n8n-nodes-base.code","typeVersion":2,"position":[448,0]},{"parameters":{"content":"## VPS renewal price alert\nChecks the free VPSGrade price index API every morning (no API key) and builds an alert when a VPS first-term or renewal price changes.\n\n1. Optional: list plan slugs to watch in **Build alert text** (see https://vpsgrade.com/wp-json/vg/v1/plans).\n2. Connect **Build alert text** to Email, Slack, Telegram or Discord and use `{{ $json.subject }}` and `{{ $json.text }}`.\n\nData: VPSGrade (vpsgrade.com), CC BY 4.0.","color":4,"width":608,"height":224},"name":"Sticky Note","type":"n8n-nodes-base.stickyNote","typeVersion":1,"position":[-32,-96]}],"connections":{"Every morning":{"main":[[{"node":"Get VPS price changes (VPSGrade)","type":"main","index":0}]]},"Get VPS price changes (VPSGrade)":{"main":[[{"node":"Build alert text","type":"main","index":0}]]}},"settings":{"executionOrder":"v1"}}
+{
+ "name": "VPS renewal price alert (VPSGrade data)",
+ "nodes": [
+  {
+   "parameters": {
+    "content": "## VPS renewal price alert\n**Who it is for:** anyone running or buying VPS servers who wants to know when a plan price or its renewal price changes.\n\n**What it does:** every morning it reads the free VPSGrade price index API (no API key), keeps only the plans you watch and changes above your threshold, skips changes it already emailed you about, and sends one summary email.\n\n**Setup (3 min):**\n1. Open **Settings (edit me)**: `watchSlugs` = comma list of plan slugs (empty = all; slugs at https://vpsgrade.com/wp-json/vg/v1/plans), `minChangePercent`, `lookbackDays`, `emailTo`.\n2. In **Send price alert email** pick your SMTP credential and set the From address.\n3. Activate.\n\n**Limits:** published list prices, not benchmarks; about 10 tracked plans today; changes appear after VPSGrade records them (daily). Data: VPSGrade, CC BY 4.0.",
+    "color": 4,
+    "width": 520,
+    "height": 460
+   },
+   "name": "Overview",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -600,
+    -120
+   ]
+  },
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "days",
+       "triggerAtHour": 9
+      }
+     ]
+    }
+   },
+   "name": "Every morning at 9",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.3,
+   "position": [
+    0,
+    96
+   ]
+  },
+  {
+   "parameters": {
+    "mode": "manual",
+    "includeOtherFields": false,
+    "assignments": {
+     "assignments": [
+      {
+       "id": "s1",
+       "name": "watchSlugs",
+       "value": "",
+       "type": "string"
+      },
+      {
+       "id": "s2",
+       "name": "minChangePercent",
+       "value": 1,
+       "type": "number"
+      },
+      {
+       "id": "s3",
+       "name": "lookbackDays",
+       "value": 3,
+       "type": "number"
+      },
+      {
+       "id": "s4",
+       "name": "emailTo",
+       "value": "you@example.com",
+       "type": "string"
+      }
+     ]
+    }
+   },
+   "name": "Settings (edit me)",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    224,
+    96
+   ]
+  },
+  {
+   "parameters": {
+    "method": "GET",
+    "url": "https://vpsgrade.com/wp-json/vg/v1/changes",
+    "sendQuery": true,
+    "queryParameters": {
+     "parameters": [
+      {
+       "name": "days",
+       "value": "={{ $json.lookbackDays }}"
+      },
+      {
+       "name": "limit",
+       "value": "100"
+      }
+     ]
+    },
+    "options": {
+     "timeout": 20000
+    }
+   },
+   "name": "Get VPS price changes from VPSGrade",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.3,
+   "position": [
+    448,
+    96
+   ],
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 5000,
+   "onError": "continueErrorOutput"
+  },
+  {
+   "parameters": {
+    "mode": "runOnceForAllItems",
+    "jsCode": "const cfg = $('Settings (edit me)').first().json;\nconst watch = String(cfg.watchSlugs || '').split(',').map(s => s.trim()).filter(Boolean);\nconst minPct = Number(cfg.minChangePercent || 0);\nconst seen = $getWorkflowStaticData('global');\nseen.sent = seen.sent || {};\nconst changes = $input.first().json.changes || [];\nconst pct = (o, n) => (o && n) ? Math.abs((n - o) / o * 100) : 0;\nconst out = [];\nfor (const c of changes) {\n  if (watch.length && !watch.includes(c.slug)) continue;\n  const p = Math.max(pct(c.first_monthly.old, c.first_monthly.new), pct(c.renew_monthly.old, c.renew_monthly.new));\n  if (p < minPct) continue;\n  const key = [c.slug, c.date, c.source_type, c.currency].join('|');\n  if (seen.sent[key]) continue;\n  seen.sent[key] = new Date().toISOString();\n  out.push(c);\n}\nconst keys = Object.keys(seen.sent);\nif (keys.length > 500) keys.slice(0, keys.length - 500).forEach(k => delete seen.sent[k]);\nif (!out.length) return [];\nconst f = v => (v === null || v === undefined) ? 'n/a' : v;\nconst lines = out.map(c => `- ${c.name}: first ${f(c.first_monthly.old)} -> ${f(c.first_monthly.new)} ${c.currency}/mo, renewal ${f(c.renew_monthly.old)} -> ${f(c.renew_monthly.new)} (${c.date}). ${c.review_url}`);\nreturn [{ json: { to: cfg.emailTo, subject: `VPS price changes: ${out.length} plan(s)`, text: lines.join('\\n') + '\\n\\nSource: VPSGrade (vpsgrade.com), CC BY 4.0. Published list prices, not benchmarks.' } }];"
+   },
+   "name": "Keep watched, new, real changes",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    672,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "fromEmail": "alerts@example.com",
+    "toEmail": "={{ $json.to }}",
+    "subject": "={{ $json.subject }}",
+    "emailFormat": "text",
+    "text": "={{ $json.text }}",
+    "options": {}
+   },
+   "name": "Send price alert email",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    896,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "errorMessage": "VPSGrade API did not answer after 3 tries. Nothing was sent; the next run will try again."
+   },
+   "name": "Stop: VPSGrade API unreachable",
+   "type": "n8n-nodes-base.stopAndError",
+   "typeVersion": 1,
+   "position": [
+    672,
+    240
+   ]
+  },
+  {
+   "parameters": {
+    "content": "### Duplicate handling\nEach change is remembered (plan + date + source + currency) in workflow static data, so repeated runs do not re-send it. Static data only persists for active (production) runs, not manual tests.",
+    "color": 7,
+    "width": 300,
+    "height": 200
+   },
+   "name": "Duplicate handling",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    600,
+    -260
+   ]
+  },
+  {
+   "parameters": {
+    "content": "### When the API fails\nThe request retries 3 times. If it still fails, the run stops with a clear error and nothing is sent. Add an error workflow in Settings if you want a failure alert.",
+    "color": 3,
+    "width": 300,
+    "height": 180
+   },
+   "name": "API failure",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    600,
+    380
+   ]
+  }
+ ],
+ "connections": {
+  "Every morning at 9": {
+   "main": [
+    [
+     {
+      "node": "Settings (edit me)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Settings (edit me)": {
+   "main": [
+    [
+     {
+      "node": "Get VPS price changes from VPSGrade",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get VPS price changes from VPSGrade": {
+   "main": [
+    [
+     {
+      "node": "Keep watched, new, real changes",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Stop: VPSGrade API unreachable",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Keep watched, new, real changes": {
+   "main": [
+    [
+     {
+      "node": "Send price alert email",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ }
+}
