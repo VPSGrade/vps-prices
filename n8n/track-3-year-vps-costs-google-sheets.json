@@ -1,0 +1,329 @@
+{
+  "name": "Track true 3-year VPS costs in Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Track true 3-year VPS costs in Google Sheets\n**Who it is for:** anyone comparing or budgeting VPS hosting who wants a running history of what plans really cost over 3 years, not just the promo price.\n\n**What it does:** every Monday it reads the free VPSGrade price index API (no API key), turns each plan into one row (week, date, provider, plan, first monthly price, promo term, renewal price, 3-year cost, RAM, vCPU, checked date, review link, source line) and appends the rows to your Google Sheet. A plan is stored once per week, so re-runs do not create duplicates.\n\n### Setup\n1. Create a Google Sheet with a header row: week, date, provider, plan, first_monthly, term_months, renew_monthly, three_year_cost, currency, ram_gb, vcpu, checked, review_url, source.\n2. Open **Append rows to Google Sheet**, add your Google Sheets credential, pick the spreadsheet and the tab.\n3. Open **Settings (edit me)**: currency (USD, EUR or INR), optional filters (min RAM, min vCPU, max monthly price, region), sort (y3, price or score) and the max number of plans.\n4. Activate the workflow.\n\n### Requirements\nA Google account with Google Sheets. No VPSGrade key.\n\n### Limitations\nPrices are published list prices before tax, not benchmarks or tests. 3-year cost = first price for the promo term, then renewal price. Data: VPSGrade (vpsgrade.com), CC BY 4.0. Cite the source when you share it.",
+        "height": 760,
+        "width": 540,
+        "color": 5
+      },
+      "id": "1d61e10d-396e-4c49-998e-78154f820715",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -620,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 1. Schedule and settings\nRuns weekly. Every value you may want to change lives in **Settings (edit me)**. Leave a filter empty to skip it.",
+        "height": 160,
+        "width": 440,
+        "color": 7
+      },
+      "id": "35f993e9-452e-45e1-9347-261ba185a1b9",
+      "name": "Sticky Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 2. Rows and duplicate handling\nEach plan gets a key (plan + currency + ISO week) kept in workflow static data. A plan already stored this week is skipped. Static data persists only for active (production) runs, not manual tests.",
+        "height": 170,
+        "width": 460,
+        "color": 7
+      },
+      "id": "a4a251ee-e204-4318-b9ff-31593aeaed69",
+      "name": "Sticky Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        480,
+        -10
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### When the API fails\nThe request retries 3 times. If it still fails, the run stops with a clear error and no rows are written. Add an error workflow in the workflow settings if you want an alert.",
+        "height": 160,
+        "width": 460,
+        "color": 3
+      },
+      "id": "fb752016-c634-4de9-a8c3-ad43bf2258f9",
+      "name": "Sticky Note 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        480,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "f6b2c2cf-ec01-4ccc-9aaa-ee7871b32567",
+      "name": "Every Monday at 8",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "06e6d0b6-290c-4f08-a5dc-db041d058b5b",
+              "name": "currency",
+              "value": "USD",
+              "type": "string"
+            },
+            {
+              "id": "3ba76be9-62ca-49b5-a1e2-7ec0a530c2a8",
+              "name": "minRamGb",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "c042c913-781d-4aed-b27a-6081f7fb70bb",
+              "name": "minVcpu",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "44255b5a-7e17-4547-8423-2e52c953312d",
+              "name": "maxPriceMonthly",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "ff351c7c-257c-4b45-80a4-7b7e0c60ba96",
+              "name": "region",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "9e79977b-1270-40c5-b23a-f927a6c50c12",
+              "name": "sortBy",
+              "value": "y3",
+              "type": "string"
+            },
+            {
+              "id": "656b65b7-5586-4ecc-bbaa-f40af08d34f6",
+              "name": "maxPlans",
+              "value": 50,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "bb22879c-edc8-4ff0-97cf-c380516fc347",
+      "name": "Settings (edit me)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://vpsgrade.com/wp-json/vg/v1/plans",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "currency",
+              "value": "={{ $json.currency }}"
+            },
+            {
+              "name": "min_ram",
+              "value": "={{ $json.minRamGb }}"
+            },
+            {
+              "name": "min_vcpu",
+              "value": "={{ $json.minVcpu }}"
+            },
+            {
+              "name": "max_price",
+              "value": "={{ $json.maxPriceMonthly }}"
+            },
+            {
+              "name": "region",
+              "value": "={{ $json.region }}"
+            },
+            {
+              "name": "sort",
+              "value": "={{ $json.sortBy }}"
+            },
+            {
+              "name": "limit",
+              "value": "={{ $json.maxPlans }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "6fb6eab6-6027-4ed1-9833-51f490951863",
+      "name": "Get VPS plans from VPSGrade",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ],
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "const plans = $input.first().json.plans || [];\nconst week = $now.toFormat(\"kkkk-'W'WW\");\nconst today = $now.toFormat('yyyy-MM-dd');\nconst store = $getWorkflowStaticData('global');\nstore.keys = store.keys || {};\n// forget keys older than about 12 weeks so static data stays small\nconst cutoff = $now.minus({ weeks: 12 }).toFormat(\"kkkk-'W'WW\");\nfor (const k of Object.keys(store.keys)) { if (store.keys[k] < cutoff) delete store.keys[k]; }\nconst rows = [];\nfor (const p of plans) {\n  const price = p.price || {};\n  const key = p.slug + '|' + price.currency + '|' + week;\n  if (store.keys[key]) continue;\n  store.keys[key] = week;\n  rows.push({ json: {\n    week,\n    date: today,\n    provider: p.provider,\n    plan: p.plan,\n    first_monthly: price.first_monthly,\n    term_months: price.term_months,\n    renew_monthly: price.renew_monthly,\n    three_year_cost: price.y3_cost,\n    currency: price.currency,\n    ram_gb: (p.specs || {}).ram_gb,\n    vcpu: (p.specs || {}).vcpu,\n    checked: p.checked,\n    review_url: p.review_url || p.url,\n    source: 'Source: VPSGrade (vpsgrade.com), CC BY 4.0. Published list prices, not benchmarks.'\n  } });\n}\nreturn rows;"
+      },
+      "id": "d6840c0c-1325-4d11-8450-fd2f46b0e6a8",
+      "name": "Build rows, skip plans stored this week",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        680,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "handlingExtraData": "insertInNewColumn"
+        }
+      },
+      "id": "4bf57f52-170b-41fb-ae1b-3f5f3f10da0d",
+      "name": "Append rows to Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        920,
+        200
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "errorType": "errorMessage",
+        "errorMessage": "VPSGrade API did not answer after 3 tries. No rows were written; the next weekly run will try again."
+      },
+      "id": "cb736412-cdf1-4a8e-83ac-fcaa15615dfe",
+      "name": "Stop: VPSGrade API unreachable",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        680,
+        440
+      ]
+    }
+  ],
+  "connections": {
+    "Every Monday at 8": {
+      "main": [
+        [
+          {
+            "node": "Settings (edit me)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings (edit me)": {
+      "main": [
+        [
+          {
+            "node": "Get VPS plans from VPSGrade",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get VPS plans from VPSGrade": {
+      "main": [
+        [
+          {
+            "node": "Build rows, skip plans stored this week",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop: VPSGrade API unreachable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build rows, skip plans stored this week": {
+      "main": [
+        [
+          {
+            "node": "Append rows to Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

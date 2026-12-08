@@ -1,0 +1,393 @@
+{
+  "name": "Weekly cheapest VPS digest by RAM tier to Slack",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Weekly cheapest VPS digest by RAM tier to Slack\n**Who it is for:** teams and freelancers who buy small servers and want a short weekly answer to \"what is the cheapest VPS over 3 years right now?\"\n\n**What it does:** every Monday it reads two free VPSGrade index endpoints (no API key): the cheapest plans by 3-year cost per RAM tier (1, 2, 4, 8 GB) and the renewal jump index. It builds one compact Slack message with plan, 3-year cost, promo and renewal price and a link per tier, plus the median renewal jump line. It only posts when the result differs from last week.\n\n### Setup\n1. Open **Post digest to Slack**, add your Slack credential (bot token with chat:write) and pick the channel. Invite the bot to that channel.\n2. Open **Settings (edit me)**: currency (USD, EUR or INR), RAM tiers, plans per tier, whether to skip sold-out plans, and whether to post even when nothing changed.\n3. Activate the workflow.\n\n### Requirements\nA Slack workspace and a Slack app or bot token. No VPSGrade key.\n\n### Limitations\nPublished list prices before tax, not benchmarks or tests. 3-year cost = promo price for the promo term, then renewal. Data: VPSGrade (vpsgrade.com), CC BY 4.0.",
+        "height": 740,
+        "width": 560,
+        "color": 5
+      },
+      "id": "37dde275-ce59-475a-b1a8-77ed83a262fe",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -640,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 1. Fetch the indexes\nTwo GET requests to the free VPSGrade API. Each retries 3 times; if one still fails the run stops with a clear error and nothing is posted.",
+        "height": 160,
+        "width": 660,
+        "color": 7
+      },
+      "id": "2afe6e05-970c-48e8-8a80-3964455cd606",
+      "name": "Sticky Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 2. Build and compare\nThe digest gets a fingerprint (tier, plan, 3-year cost). It is saved in workflow static data only after Slack accepts the post, so an unchanged week posts nothing. Static data persists only for active runs, not manual tests.",
+        "height": 180,
+        "width": 700,
+        "color": 7
+      },
+      "id": "27536f01-81a6-4b24-b56d-8330b70338b8",
+      "name": "Sticky Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        860,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "d681e61a-d406-4866-9d79-4baeb3b1777e",
+      "name": "Every Monday at 9",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "917ba5c0-14b9-4673-968f-e810f9429d67",
+              "name": "currency",
+              "value": "USD",
+              "type": "string"
+            },
+            {
+              "id": "934c9fb2-5d3e-471f-9dd8-c609305bf6ab",
+              "name": "ramTiersGb",
+              "value": "1,2,4,8",
+              "type": "string"
+            },
+            {
+              "id": "6f675e02-f45c-436d-8a83-5519834235c5",
+              "name": "plansPerTier",
+              "value": 1,
+              "type": "number"
+            },
+            {
+              "id": "29cb430a-80c4-4127-b0dc-e6247f1d75e0",
+              "name": "onlyAvailablePlans",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "b6b91b1a-9fa2-4eb9-950f-5b32d2f3a425",
+              "name": "sendEvenIfUnchanged",
+              "value": false,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8df46fe4-b8c3-43c3-9ed5-c4c460e987bc",
+      "name": "Settings (edit me)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://vpsgrade.com/wp-json/vg/v1/index/cheapest-3-year",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "currency",
+              "value": "={{ $json.currency }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "d37acd27-4b15-4ea0-9238-1ce3fbf61760",
+      "name": "Get cheapest 3-year plans by RAM tier",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ],
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "url": "https://vpsgrade.com/wp-json/vg/v1/index/renewal-jump",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "ded5a231-53ed-4ae9-987d-96d360b87499",
+      "name": "Get renewal jump index",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        300
+      ],
+      "executeOnce": true,
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Settings (edit me)').first().json;\nconst idx = $('Get cheapest 3-year plans by RAM tier').first().json;\nconst jump = ($input.first().json.index) || {};\nconst wanted = String(cfg.ramTiersGb || '').split(',').map(s => Number(s.trim())).filter(n => n > 0);\nconst perTier = Math.max(1, Number(cfg.plansPerTier) || 1);\nconst money = (v, c) => (c === 'INR' ? 'INR ' : c === 'EUR' ? 'EUR ' : '$') + Number(v).toFixed(2);\nconst lines = [];\nconst fingerprint = [];\nfor (const tier of (idx.tiers || [])) {\n  if (wanted.length && !wanted.includes(Number(tier.ram_gb))) continue;\n  const plans = (tier.plans || []).filter(p => !cfg.onlyAvailablePlans || p.available !== false).slice(0, perTier);\n  if (!plans.length) continue;\n  lines.push('*' + tier.ram_gb + ' GB RAM*');\n  for (const p of plans) {\n    lines.push('- <' + p.url + '|' + p.name + '>: ' + money(p.y3_cost, p.currency) + ' over 3 years (' + money(p.first_monthly, p.currency) + '/mo for ' + p.term_months + ' mo, then ' + money(p.renew_monthly, p.currency) + '/mo)');\n    fingerprint.push(tier.ram_gb + ':' + p.slug + ':' + p.y3_cost + ':' + p.currency);\n  }\n}\nif (!lines.length) return [];\nconst checked = (idx.meta && idx.meta.checked) || '';\nconst text = [\n  '*Cheapest VPS by 3-year cost* (' + (idx.currency || cfg.currency) + ', checked ' + checked + ')',\n  ...lines,\n  '',\n  'Median renewal jump: ' + (jump.median_pct ?? '?') + '% above the first price across ' + (jump.count ?? '?') + ' tracked plans (' + (jump.renew_higher ?? '?') + ' renew higher).',\n  'Full table: ' + (idx.page_url || 'https://vpsgrade.com/index/cheapest-3-year/'),\n  'Source: VPSGrade (vpsgrade.com), CC BY 4.0. Published list prices, not benchmarks.'\n].join('\\n');\nconst key = fingerprint.join('|');\nconst store = $getWorkflowStaticData('global');\nconst changed = store.lastDigest !== key;\nreturn [{ json: { text, digestKey: key, changed, shouldSend: changed || cfg.sendEvenIfUnchanged === true } }];"
+      },
+      "id": "c0b1af22-ee11-4faa-8109-1684bd70039d",
+      "name": "Build digest and compare with last week",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2c7fa1df-fa76-4806-9d1c-451b1801a2b1",
+              "leftValue": "={{ $json.shouldSend }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "74225e7a-f421-427d-85df-2c263ace55cf",
+      "name": "Changed since last week?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "text": "={{ $json.text }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "unfurl_links": false
+        }
+      },
+      "id": "a8dae0f8-196f-4221-91ce-4bacca17773b",
+      "name": "Post digest to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        1340,
+        200
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "const key = $('Build digest and compare with last week').first().json.digestKey;\nconst store = $getWorkflowStaticData('global');\nstore.lastDigest = key;\nstore.lastSentAt = $now.toISO();\nreturn [{ json: { saved: true, digestKey: key } }];"
+      },
+      "id": "14e743db-4578-46f3-b0af-d2717f5011b8",
+      "name": "Remember this digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        200
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "e1d1358f-c0a6-46b6-9274-9e15552370ce",
+      "name": "Same as last week, nothing sent",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1340,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "errorType": "errorMessage",
+        "errorMessage": "VPSGrade API did not answer after 3 tries. Nothing was posted; the next weekly run will try again."
+      },
+      "id": "34f1b11d-9bb0-46ab-b3aa-13f7f532d46c",
+      "name": "Stop: VPSGrade API unreachable",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        660,
+        520
+      ]
+    }
+  ],
+  "connections": {
+    "Every Monday at 9": {
+      "main": [
+        [
+          {
+            "node": "Settings (edit me)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings (edit me)": {
+      "main": [
+        [
+          {
+            "node": "Get cheapest 3-year plans by RAM tier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get cheapest 3-year plans by RAM tier": {
+      "main": [
+        [
+          {
+            "node": "Get renewal jump index",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop: VPSGrade API unreachable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get renewal jump index": {
+      "main": [
+        [
+          {
+            "node": "Build digest and compare with last week",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop: VPSGrade API unreachable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build digest and compare with last week": {
+      "main": [
+        [
+          {
+            "node": "Changed since last week?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Changed since last week?": {
+      "main": [
+        [
+          {
+            "node": "Post digest to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Same as last week, nothing sent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post digest to Slack": {
+      "main": [
+        [
+          {
+            "node": "Remember this digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

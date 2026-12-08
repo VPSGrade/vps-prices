@@ -107,9 +107,16 @@ A GitHub Action refreshes these files every day from the public API ([`scripts/u
 
 **Where the history comes from:** our own checks of official pricing pages, provider public APIs (Vultr, OVHcloud, Hetzner), and archived list prices from the Internet Archive and Common Crawl. Gaps stay gaps; nothing is estimated. Archived prices can be for a different contract length or an earlier plan of the same tier, and the `note` column says so.
 
-## n8n template
+## n8n templates
 
-Get an alert when a VPS price or renewal changes: import [`n8n/vps-renewal-price-alert.json`](n8n/vps-renewal-price-alert.json) into n8n (Workflows, Import from file), optionally list the plan slugs to watch, and connect the last node to Email, Slack or Telegram. No API key needed.
+Import any file below into n8n (Workflows, Import from file). Each one has a **Settings (edit me)** node and a setup note on the canvas. No VPSGrade API key needed.
+
+| Template | What it does | You connect |
+|---|---|---|
+| [`n8n/vps-renewal-price-alert.json`](n8n/vps-renewal-price-alert.json) | Alert when a VPS price or renewal changes | Email, Slack or Telegram |
+| [`n8n/track-3-year-vps-costs-google-sheets.json`](n8n/track-3-year-vps-costs-google-sheets.json) | Weekly row per plan (first price, term, renewal, 3-year cost) in a Google Sheet, no duplicate rows per week | Google Sheets |
+| [`n8n/weekly-cheapest-vps-digest-slack.json`](n8n/weekly-cheapest-vps-digest-slack.json) | Weekly cheapest VPS by 3-year cost per RAM tier (1, 2, 4, 8 GB), posted only when it changes | Slack |
+| [`n8n/vps-cost-assistant-ai-agent-mcp.json`](n8n/vps-cost-assistant-ai-agent-mcp.json) | Chat assistant (AI Agent) that answers price questions through the VPSGrade MCP server, always with source and checked date | A chat model (Anthropic or any other) |
 
 ## Citing
 
