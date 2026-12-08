@@ -1,0 +1,12 @@
+{
+  "title": "VPSGrade VPS price index: prices, renewals and price history 2023-2026",
+  "upload_type": "dataset",
+  "description": "The independent price index for VPS and cloud servers. Published prices of popular VPS plans (Hetzner, Hostinger, Vultr, DigitalOcean, OVHcloud, Contabo, Kamatera, RackNerd, InterServer): first-term price, the term it needs, renewal price and true 3-year cost, plus dated price history back to 2023 from official pricing pages, provider APIs, the Internet Archive and Common Crawl. Every value has a source link and a date. Published prices, not benchmarks. Website: https://vpsgrade.com",
+  "creators": [{"name": "VPSGrade"}],
+  "license": "cc-by-4.0",
+  "keywords": ["vps", "cloud pricing", "hosting", "price history", "renewal prices", "open data", "mcp"],
+  "related_identifiers": [
+    {"identifier": "https://vpsgrade.com/guides/vps-price-data/", "relation": "isDocumentedBy", "scheme": "url"},
+    {"identifier": "https://huggingface.co/datasets/vpsgrade/vps-prices", "relation": "isIdenticalTo", "scheme": "url"}
+  ]
+}
