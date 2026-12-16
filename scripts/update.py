@@ -1,16 +1,34 @@
 #!/usr/bin/env python3
 """Refresh data/ from the public VPSGrade API (CC BY 4.0). Standard library only."""
-import csv, json, os, sys, urllib.request
+import csv, json, os, sys, time, urllib.error, urllib.request
 
 BASE = "https://vpsgrade.com"
 UA = {"User-Agent": "vps-prices dataset updater (+https://github.com/VPSGrade/vps-prices)"}
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
 
 
+TRIES = 4
+WAIT = (15, 30, 60)  # seconds before attempts 2, 3 and 4
+
+
 def get(path):
-    req = urllib.request.Request(BASE + path, headers=UA)
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return r.read()
+    """Fetch BASE + path, retrying network errors, timeouts, 429 and 5xx."""
+    for attempt in range(1, TRIES + 1):
+        req = urllib.request.Request(BASE + path, headers=UA)
+        try:
+            with urllib.request.urlopen(req, timeout=45) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code != 429 and e.code < 500:
+                raise
+            err = f"HTTP {e.code}"
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            err = str(getattr(e, "reason", e))
+        if attempt == TRIES:
+            sys.exit(f"{path}: failed after {TRIES} tries ({err})")
+        wait = WAIT[attempt - 1]
+        print(f"{path}: attempt {attempt} failed ({err}), retrying in {wait}s", flush=True)
+        time.sleep(wait)
 
 
 def main():
