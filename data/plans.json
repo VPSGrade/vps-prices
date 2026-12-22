@@ -5,8 +5,8 @@
   "sort": "score"
  },
  "meta": {
-  "attribution": "Source: VPSGrade (vpsgrade.com), checked 2026-12-04",
-  "checked": "2026-12-04",
+  "attribution": "Source: VPSGrade (vpsgrade.com), checked 2026-12-22",
+  "checked": "2026-12-22",
   "docs": "https://vpsgrade.com/openapi.json",
   "licence": "CC BY 4.0",
   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
@@ -15,7 +15,7 @@
  "plans": [
   {
    "available": false,
-   "checked": "2026-12-04",
+   "checked": "2026-12-22",
    "compare_url": "https://vpsgrade.com/compare/?p=hetzner-cx23",
    "grade": "A+",
    "name": "Hetzner CX23",
@@ -24,7 +24,7 @@
     "currency": "EUR",
     "first_monthly": 5.99,
     "renew_monthly": 5.99,
-    "term_months": 36,
+    "term_months": 1,
     "y3_cost": 215.64
    },
    "provider": "Hetzner",
@@ -34,7 +34,7 @@
    "slug": "hetzner-cx23",
    "sources": [
     {
-     "date": "2026-12-04",
+     "date": "2026-12-22",
      "label": "Cost-Optimized plans",
      "url": "https://www.hetzner.com/cloud/cost-optimized/"
     },
@@ -67,7 +67,7 @@
   },
   {
    "available": true,
-   "checked": "2026-12-04",
+   "checked": "2026-12-22",
    "compare_url": "https://vpsgrade.com/compare/?p=hostinger-kvm-1",
    "grade": "A",
    "name": "Hostinger KVM 1",
@@ -86,7 +86,7 @@
    "slug": "hostinger-kvm-1",
    "sources": [
     {
-     "date": "2026-12-04",
+     "date": "2026-12-22",
      "label": "Pricing page",
      "url": "https://www.hostinger.com/vps-hosting"
     },
@@ -119,17 +119,17 @@
   },
   {
    "available": true,
-   "checked": "2026-12-04",
+   "checked": "2026-12-22",
    "compare_url": "https://vpsgrade.com/compare/?p=hostinger-kvm-2",
    "grade": "A",
    "name": "Hostinger KVM 2",
    "plan": "KVM 2",
    "price": {
     "currency": "USD",
-    "first_monthly": 8.79,
+    "first_monthly": 8.99,
     "renew_monthly": 14.99,
     "term_months": 24,
-    "y3_cost": 390.84
+    "y3_cost": 395.64
    },
    "provider": "Hostinger",
    "review_url": "https://vpsgrade.com/reviews/hostinger-vps-review/",
@@ -138,7 +138,7 @@
    "slug": "hostinger-kvm-2",
    "sources": [
     {
-     "date": "2026-12-04",
+     "date": "2026-12-22",
      "label": "Pricing page",
      "url": "https://www.hostinger.com/vps-hosting"
     },
@@ -171,7 +171,7 @@
   },
   {
    "available": true,
-   "checked": "2026-12-04",
+   "checked": "2026-12-22",
    "compare_url": "https://vpsgrade.com/compare/?p=vultr-regular-1-gb",
    "grade": "B+",
    "name": "Vultr Regular 1 GB",
@@ -180,7 +180,7 @@
     "currency": "USD",
     "first_monthly": 5,
     "renew_monthly": 5,
-    "term_months": 36,
+    "term_months": 1,
     "y3_cost": 180
    },
    "provider": "Vultr",
@@ -190,7 +190,7 @@
    "slug": "vultr-regular-1-gb",
    "sources": [
     {
-     "date": "2026-12-04",
+     "date": "2026-12-22",
      "label": "Pricing page",
      "url": "https://www.vultr.com/pricing/"
     },
@@ -218,7 +218,7 @@
   },
   {
    "available": true,
-   "checked": "2026-12-04",
+   "checked": "2026-12-22",
    "compare_url": "https://vpsgrade.com/compare/?p=digitalocean-basic-1-gb",
    "grade": "B",
    "name": "DigitalOcean Basic 1 GB",
@@ -227,7 +227,7 @@
     "currency": "USD",
     "first_monthly": 6,
     "renew_monthly": 6,
-    "term_months": 36,
+    "term_months": 1,
     "y3_cost": 216
    },
    "provider": "DigitalOcean",
@@ -237,7 +237,7 @@
    "slug": "digitalocean-basic-1-gb",
    "sources": [
     {
-     "date": "2026-12-04",
+     "date": "2026-12-22",
      "label": "Droplet pricing",
      "url": "https://www.digitalocean.com/pricing/droplets"
     },
@@ -269,8 +269,8 @@
    "url": "https://vpsgrade.com/reviews/digitalocean-vps-review/"
   },
   {
-   "available": true,
-   "checked": "2026-12-04",
+   "available": false,
+   "checked": "2026-12-22",
    "compare_url": "https://vpsgrade.com/compare/?p=ovhcloud-vps-1",
    "grade": "C+",
    "name": "OVHcloud VPS-1",
@@ -289,7 +289,7 @@
    "slug": "ovhcloud-vps-1",
    "sources": [
     {
-     "date": "2026-12-04",
+     "date": "2026-12-22",
      "label": "US VPS pricing page",
      "url": "https://us.ovhcloud.com/vps/"
     },
@@ -307,6 +307,11 @@
      "date": "2026-12-04",
      "label": "Billing overview docs",
      "url": "https://docs.us.ovhcloud.com/en/account/billing/overview"
+    },
+    {
+     "date": "2026-12-22",
+     "label": "OVHcloud US stock check (official API)",
+     "url": "https://api.us.ovhcloud.com/1.0/vps/order/rule/datacenter?ovhSubsidiary=US&planCode=vps-2027-model1"
     }
    ],
    "specs": {
@@ -322,17 +327,17 @@
   },
   {
    "available": true,
-   "checked": "2026-12-04",
+   "checked": "2026-12-22",
    "compare_url": "https://vpsgrade.com/compare/?p=contabo-cloud-vps-4",
    "grade": "C+",
    "name": "Contabo Cloud VPS 4",
    "plan": "Cloud VPS 4",
    "price": {
     "currency": "USD",
-    "first_monthly": 5.28,
-    "renew_monthly": 6.6,
+    "first_monthly": 6.93,
+    "renew_monthly": 7.7,
     "term_months": 24,
-    "y3_cost": 205.92
+    "y3_cost": 258.72
    },
    "provider": "Contabo",
    "review_url": "https://vpsgrade.com/reviews/contabo-vps-review/",
@@ -341,17 +346,17 @@
    "slug": "contabo-cloud-vps-4",
    "sources": [
     {
-     "date": "2026-12-04",
+     "date": "2026-12-22",
      "label": "Core VPS pricing page",
      "url": "https://contabo.com/en/vps/"
     },
     {
-     "date": "2026-12-04",
+     "date": "2026-12-22",
      "label": "Cloud VPS 4 configurator",
      "url": "https://contabo.com/en/vps/cloud-vps-core-4/"
     },
     {
-     "date": "2026-12-04",
+     "date": "2026-12-22",
      "label": "Product schema on pricing page",
      "url": "https://contabo.com/en/vps/"
     },
@@ -364,7 +369,7 @@
    "specs": {
     "locations": 9,
     "ram_gb": 8,
-    "region_label": "EU, India, US",
+    "region_label": "EU, US, Asia",
     "storage_gb": 100,
     "storage_type": "SSD",
     "traffic_tb": null,
@@ -374,7 +379,7 @@
   },
   {
    "available": true,
-   "checked": "2026-12-04",
+   "checked": "2026-12-22",
    "compare_url": "https://vpsgrade.com/compare/?p=interserver-1-slice",
    "grade": "C+",
    "name": "InterServer 1 Slice",
@@ -393,7 +398,7 @@
    "slug": "interserver-1-slice",
    "sources": [
     {
-     "date": "2026-12-04",
+     "date": "2026-12-22",
      "label": "Cloud VPS pricing page",
      "url": "https://www.interserver.net/vps/"
     },
@@ -426,7 +431,7 @@
   },
   {
    "available": true,
-   "checked": "2026-12-04",
+   "checked": "2026-12-22",
    "compare_url": "https://vpsgrade.com/compare/?p=kamatera-1-vcpu-1-gb",
    "grade": "C",
    "name": "Kamatera 1 vCPU 1 GB",
@@ -445,7 +450,7 @@
    "slug": "kamatera-1-vcpu-1-gb",
    "sources": [
     {
-     "date": "2026-12-04",
+     "date": "2026-12-22",
      "label": "Pricing calculator",
      "url": "https://www.kamatera.com/pricing/"
     },
@@ -457,7 +462,7 @@
     {
      "date": "2026-12-04",
      "label": "Terms of service",
-     "url": "https://www.kamatera.com/terms-of-service/"
+     "url": "https://www.kamatera.com/tos/"
     },
     {
      "date": "2026-12-04",
@@ -478,7 +483,7 @@
   },
   {
    "available": true,
-   "checked": "2026-12-04",
+   "checked": "2026-12-22",
    "compare_url": "https://vpsgrade.com/compare/?p=racknerd-1-gb-kvm-promo",
    "grade": "C",
    "name": "RackNerd 1 GB KVM (promo)",
@@ -497,12 +502,12 @@
    "slug": "racknerd-1-gb-kvm-promo",
    "sources": [
     {
-     "date": "2026-12-04",
+     "date": "2026-12-22",
      "label": "VPS Specials page",
      "url": "https://www.racknerd.com/specials/"
     },
     {
-     "date": "2026-12-04",
+     "date": "2026-12-22",
      "label": "Order configurator (no login, nothing submitted)",
      "url": "https://my.racknerd.com/cart.php?a=add&pid=952"
     },
@@ -518,9 +523,9 @@
     }
    ],
    "specs": {
-    "locations": 7,
+    "locations": 5,
     "ram_gb": 1,
-    "region_label": "US",
+    "region_label": "US, Canada",
     "storage_gb": 20,
     "storage_type": "SSD",
     "traffic_tb": 3,
